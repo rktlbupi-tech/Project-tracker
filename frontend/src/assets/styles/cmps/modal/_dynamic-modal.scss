@@ -6,6 +6,8 @@
     box-shadow: $glass-shadow;
     border: 1px solid $border-color;
     z-index: 2000; // Increased to stay above other modals
+    transform-origin: top center;
+    animation: workioPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 
     @include for-mobile-layout {
         position: fixed;

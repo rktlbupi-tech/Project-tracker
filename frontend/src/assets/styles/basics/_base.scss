@@ -23,12 +23,67 @@
     }
 }
 
+@keyframes workioFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes workioPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes workioCenterModalIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes workioSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .dark-screen {
     position: fixed;
     z-index: 50;
     background-color: $react-modal-background;
     width: 100vw;
     height: 100vh;
+    backdrop-filter: blur(2px);
+    animation: workioFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.group-preview {
+    animation: workioSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login-signup .form-container {
+    animation: workioPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 html {

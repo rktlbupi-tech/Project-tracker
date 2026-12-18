@@ -10,3 +10,5 @@ build/
 vercel.json.example
 env.example
 *.log
+.vercel
+.env*

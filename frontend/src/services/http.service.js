@@ -1,7 +1,9 @@
 import Axios from 'axios'
 import { loggerService } from './logger.service'
 
-let BASE_URL = 'https://projectapi.incitedigital.com/api/'
+let BASE_URL =
+    process.env.REACT_APP_BASE_URL ||
+    (process.env.NODE_ENV === 'production' ? '/api/' : 'http://localhost:3031/api/')
 
 
 

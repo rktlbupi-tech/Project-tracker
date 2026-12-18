@@ -164,6 +164,25 @@ export function LoginSignup() {
         setCredentials({ ...credentials, imgUrl })
     }
 
+    async function onDemoLogin() {
+        setIsLoading(true)
+        setErrorMsg('')
+        try {
+            await login({ username: 'demo@workio.in', password: 'Demo@1234' })
+            const fetchedBoards = await loadBoards()
+            if (fetchedBoards && fetchedBoards.length > 0) {
+                navigate(`/board/${fetchedBoards[0]._id}`)
+            } else {
+                navigate('/board/')
+            }
+        } catch (err) {
+            loggerService.error('Demo login failed:', err)
+            setErrorMsg('Demo login failed. Please try again.')
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
     return (
         <div className="login-signup">
             <header className="login-header">
@@ -212,6 +231,18 @@ export function LoginSignup() {
                     <button className="btn-next" disabled={isLoading}>
                         {isLoading ? <MiniLoader /> : (isSignup ? 'Sign up' : 'Log in')}
                     </button>
+
+                    {!isSignup && (
+                        <button
+                            type="button"
+                            className="btn-login-google"
+                            style={{ marginTop: '10px', backgroundColor: '#f5f3ff', borderColor: '#ddd6fe', color: '#4f46e5', fontWeight: 600 }}
+                            onClick={onDemoLogin}
+                            disabled={isLoading}
+                        >
+                            <span>Try Demo Workspace (demo@workio.in)</span>
+                        </button>
+                    )}
 
                     <div className="split-line">
                         <p>OR</p>

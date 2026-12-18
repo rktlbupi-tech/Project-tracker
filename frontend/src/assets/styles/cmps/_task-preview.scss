@@ -9,8 +9,7 @@
     }
 
     &:hover {
-        background-color: $task-hover-color;
-        box-shadow: $glass-shadow;
+        background-color: $workspace-hover;
         z-index: 10;
         
         .task-menu .icon {

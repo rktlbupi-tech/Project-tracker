@@ -27,9 +27,15 @@ window.onunhandledrejection = (event) => {
   );
 };
 
+// Placeholder keeps the app from white-screening when env is unset.
+// Real Google login still needs REACT_APP_GOOGLE_CLIENT_ID.
+const googleClientId =
+  process.env.REACT_APP_GOOGLE_CLIENT_ID ||
+  '000000000000-placeholder.apps.googleusercontent.com'
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
+  <GoogleOAuthProvider clientId={googleClientId}>
     <Provider store={store}>
       <Router>
         <RootCmp />
@@ -38,7 +44,5 @@ root.render(
   </GoogleOAuthProvider>
 )
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://cra.link/PWA
-serviceWorkerRegistration.register();
+// Avoid stale PWA caches white-screening deploys on Vercel.
+serviceWorkerRegistration.unregister();
